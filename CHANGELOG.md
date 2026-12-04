@@ -7,6 +7,7 @@
 - Move CI and the verified qualification runtime to Node 26.14.0 LTS, update pnpm to 11.29.0 for its install and credential-handling security fixes, and update setup-node to v7.2.0.
 - Keep exact-window `window close` and `window move` working on off-screen or minimized windows whose Accessibility element reports no position or size: Peekaboo now keeps the WindowServer bounds instead of substituting a zero rectangle, while still taking the window's Accessibility title and minimized state. Thanks @SebTardif! #1192.
 - Shut down `peekaboo mcp` cleanly on SIGTERM and SIGINT: active tools are cancelled and finish their input cleanup, the embedded daemon stops, and the server exits 0. A second signal during that drain exits immediately. Thanks @ibreakshit! #1193.
+- Wait up to three seconds for the Go to Folder sheet when `dialog file --path` navigates a file panel, and for it to close after the path is committed, instead of checking once. macOS 27 attaches the sheet about 350 ms after Cmd+Shift+G (later under load), so the single check at ~300 ms intermittently failed with "Go to Folder did not expose one sheet within the retained file panel." and left Go to Folder open. Two sheets or two text fields are still refused immediately.
 
 ## 4.9.10 - 2026-11-20
 
